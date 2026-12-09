@@ -1,0 +1,23 @@
+name: CI/CD Simple-MERN-App
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    runs-on: self-hosted
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build and Deploy with Docker Compose
+        run: |
+          docker compose down --remove-orphans || true
+          docker compose up -d --build
+
+      - name: Verify containers
+        run: |
+          sleep 5
+          docker compose ps
