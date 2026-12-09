@@ -1,0 +1,30 @@
+services:
+  mern-mongo:
+    image: mongo:7
+    container_name: mern-mongo
+    restart: unless-stopped
+
+  mern-backend:
+    build:
+      context: .
+      target: backend
+    container_name: mern-backend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - MONGO_URI=mongodb://mern-mongo:27017/merndb
+    depends_on:
+      - mern-mongo
+
+  mern-frontend:
+    build:
+      context: .
+      target: frontend
+    container_name: mern-frontend
+    restart: unless-stopped
+    ports:
+      - "3001:80"
+    depends_on:
+      - mern-backend
